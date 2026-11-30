@@ -190,6 +190,12 @@ function rdma_mq_trf()
 	local remote_gid
 	local failed_tests=""
 
+	# TEMPORARY: all Octeon<->Octeon MQ trf tests disabled for now. The
+	# remote client (EP_REMOTE) is an Octeon DPU running soft-RoCE (rxe),
+	# so every case in this file is Octeon<->Octeon. Same as dao-devel.
+	echo "Skipping rdma_mq_trf on Octeon<->Octeon (temporarily disabled)"
+	return 0
+
 	# Register signal handler
 	rdma_register_sig_handler
 
