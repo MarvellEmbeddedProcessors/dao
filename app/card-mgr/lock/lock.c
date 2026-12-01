@@ -122,7 +122,8 @@ dao_card_operation_start(const char *operation)
 		if (rc == -EWOULDBLOCK || rc == -EAGAIN) {
 			syslog(LOG_ERR,
 			       "OPERATION_BUSY: Another card manager process is running an update");
-			DAO_CARD_ERR("Another update operation is in progress");
+			DAO_CARD_ERR(
+				"Another update is in progress. Once it is finished, this operation is executed");
 			return -EBUSY;
 		}
 		syslog(LOG_ERR, "OPERATION_ERROR: flock failed: %s", strerror(errno));
