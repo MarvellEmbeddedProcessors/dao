@@ -358,16 +358,18 @@ available for managing firmware:
       [lcore -1] DAO_CARD_ERR: Previous update operation was interrupted.
       [lcore -1] DAO_CARD_ERR: Please wait 12 minutes (720 seconds) before retrying to ensure system stability.
 
-   If another process is actively running an update:
+   If another process is actively running an update, the second client hits this error.
+   The command is executed once the update already in progress has finished:
 
    .. code-block:: console
 
-      [lcore -1] DAO_CARD_ERR: Another update operation is in progress
+      [lcore -1] DAO_CARD_ERR: Another update is in progress. Once it is finished, this operation is executed
 
    **What to do**:
 
    - For interrupted operations: Wait 12 minutes, then boot card from failsafe if needed
-   - For active operations: Wait for completion. Typical durations:
+   - For active operations: Wait for completion. The next protected command runs after
+     the current update finishes. Typical durations:
 
      * ``card_app_update``: 1-3 minutes
      * ``card_app_fallback``: ~2 minutes
