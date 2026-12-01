@@ -523,10 +523,11 @@ The following APIs are used to enqueue asymmetric cryptographic operations:
 #. ``dao_liquid_crypto_enq_op_ecdsa_sign`` : Enqueue ECDSA signing operation.
 #. ``dao_liquid_crypto_enq_op_ecdsa_verify`` : Enqueue ECDSA verification operation.
 #. ``dao_liquid_crypto_enq_op_rsa_oaep_enc`` : Enqueue RSA OAEP encryption operation.
-#. ``dao_liquid_crypto_enq_op_rsa_oaep_exp_dec`` : Enqueue RSA OAEP decryption (exponent method) operation.
+#. ``dao_liquid_crypto_enq_op_rsa_oaep_pvt_exp_dec`` : Enqueue RSA OAEP decryption (exponent method) operation.
+#. ``dao_liquid_crypto_enq_op_rsa_oaep_pvt_crt_dec`` : Enqueue RSA OAEP decryption (CRT method) operation.
 #. ``dao_liquid_crypto_enq_op_rsa_pss_pvt_exp_enc`` : Enqueue RSA-PSS exponent private key signing operation.
 #. ``dao_liquid_crypto_enq_op_rsa_pss_pvt_crt_enc`` : Enqueue RSA-PSS CRT private key signing operation.
-#. ``dao_liquid_crypto_enq_op_rsa_pss_pub_ver`` : Enqueue RSA-PSS public key verification operation.
+#. ``dao_liquid_crypto_enq_op_rsa_pss_pub_dec`` : Enqueue RSA-PSS public key verification operation.
 
 Enqueue API - Symmetric Crypto
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
