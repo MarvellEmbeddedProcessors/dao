@@ -536,6 +536,30 @@ test_rsa_seg_size(void)
 	ret = dao_liquid_crypto_seg_size_calc(&params);
 	TEST_ASSERT(ret == 0, "Segment size calculation should fail");
 
+	/* RSA-OAEP CRT: modulus must be even and at least 34 bytes */
+	memset(&params, 0, sizeof(params));
+	params.rsa_oaep.is_rsa_oaep_enabled = 1;
+	params.rsa_oaep.mod_len = 17;
+	params.rsa_oaep.exp_len = 0;
+	ret = dao_liquid_crypto_seg_size_calc(&params);
+	TEST_ASSERT(ret == 0, "OAEP CRT modulus 17 should be rejected");
+
+	/* RSA-PSS: segment uses configured msg_len, capped at 986 bytes */
+	memset(&params, 0, sizeof(params));
+	params.rsa_pss.is_rsa_pss_enabled = 1;
+	params.rsa_pss.mod_len = 128;
+	params.rsa_pss.exp_len = 128;
+	params.rsa_pss.salt_len = 0;
+	params.rsa_pss.msg_len = DAO_LC_RSA_PSS_MAX_MSG_LEN;
+	params.rsa_pss.hash_type = DAO_LC_HASH_TYPE_SHA1;
+	ret = dao_liquid_crypto_seg_size_calc(&params);
+	TEST_ASSERT(ret >= DAO_LC_RSA_PSS_MAX_MSG_LEN + 8 + 2 + 128 + 128,
+		    "PSS segment size does not cover max message length");
+
+	params.rsa_pss.msg_len = DAO_LC_RSA_PSS_MAX_MSG_LEN + 1;
+	ret = dao_liquid_crypto_seg_size_calc(&params);
+	TEST_ASSERT(ret == 0, "PSS message length above 986 should be rejected");
+
 	return TEST_SUCCESS;
 }
 
