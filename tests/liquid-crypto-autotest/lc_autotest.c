@@ -230,6 +230,7 @@ main(int argc, char **argv)
 		/* Use CRT format */
 		feature_params.rsa_pss.exp_len = 0;
 		feature_params.rsa_pss.salt_len = TEST_LC_RSA_PSS_MAX_SALT_LEN;
+		feature_params.rsa_pss.msg_len = TEST_LC_RSA_PSS_MAX_MSG_LEN;
 		feature_params.rsa_pss.hash_type = DAO_LC_HASH_TYPE_SHA1;
 
 		ret = dao_liquid_crypto_dev_caps_get(&caps);
