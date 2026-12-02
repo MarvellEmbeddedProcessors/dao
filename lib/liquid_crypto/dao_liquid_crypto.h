@@ -1063,8 +1063,8 @@ struct dao_lc_feature_params {
 	 * RSA PSS asymmetric parameters. The parameters are used to calculate the size of the
 	 * maximum segment size for RSA PSS operations.
 	 *
-	 * The segment size calculation reserves space based on mod_len, hash_type, and salt_len to
-	 * accommodate RSA PSS operations.
+	 * The segment size calculation reserves space based on mod_len and the configured
+	 * salt_len and msg_len. msg_len must not exceed ``DAO_LC_RSA_PSS_MAX_MSG_LEN``.
 	 *
 	 * For using following APIs the corresponding parameters must be set:
 	 * - `dao_liquid_crypto_enq_op_rsa_pss_pvt_exp_enc()`
@@ -1082,6 +1082,8 @@ struct dao_lc_feature_params {
 		uint16_t exp_len;
 		/** Salt length in bytes */
 		uint16_t salt_len;
+		/** Message length in bytes. Must not exceed ``DAO_LC_RSA_PSS_MAX_MSG_LEN``. */
+		uint16_t msg_len;
 		/** Hash type used in PSS (must be a supported hash algorithm for PSS) */
 		enum dao_lc_hash_type hash_type;
 	} rsa_pss;

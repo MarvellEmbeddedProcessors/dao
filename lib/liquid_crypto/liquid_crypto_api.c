@@ -1204,7 +1204,7 @@ dao_liquid_crypto_seg_size_calc(struct dao_lc_feature_params *params)
 				return 0;
 			}
 
-			rc = cpt_ae_rsa_pad_scheme_mod_len_check(params->rsa_oaep.mod_len, false);
+			rc = cpt_ae_rsa_pad_scheme_mod_len_check(params->rsa_oaep.mod_len, is_crt);
 			if (rc != 0) {
 				dao_err("Invalid %d RSA-OAEP modulus length.",
 					params->rsa_oaep.mod_len);
@@ -1315,12 +1315,14 @@ dao_liquid_crypto_seg_size_calc(struct dao_lc_feature_params *params)
 
 			rsa_pss_seg_sz += params->rsa_pss.salt_len;
 
-			/* For RSA-PSS sign: maximum plaintext length depends on modulus size
-			 * and hash function For RSA-PSS decryption: signature length must equal
-			 * modulus length (mod_len bytes) Allocate mod_len bytes to accommodate
-			 * signature for both signing and verification operations.
-			 */
-			rsa_pss_seg_sz += params->rsa_pss.mod_len;
+			rc = cpt_ae_rsa_pss_max_msg_len_check(params->rsa_pss.msg_len);
+			if (rc != 0) {
+				dao_err("Invalid RSA-PSS message length (%u). Maximum supported is %u.",
+					params->rsa_pss.msg_len, DAO_LC_RSA_PSS_MAX_MSG_LEN);
+				return 0;
+			}
+
+			rsa_pss_seg_sz += params->rsa_pss.msg_len;
 
 			/* 8 bytes control word */
 			rsa_pss_seg_sz += 8;
