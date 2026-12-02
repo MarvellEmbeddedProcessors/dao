@@ -1020,7 +1020,7 @@ struct dao_lc_feature_params {
 	 *
 	 * For using following APIs the corresponding parameters must be set:
 	 * - `dao_liquid_crypto_enq_op_rsa_oaep_enc()`
-	 * - `dao_liquid_crypto_enq_op_rsa_oaep_exp_dec()`
+	 * - `dao_liquid_crypto_enq_op_rsa_oaep_pvt_exp_dec()`
 	 *   - Only certain hash types are valid for OAEP operations (SHA-1, SHA-256, etc.)
 	 */
 	struct {
