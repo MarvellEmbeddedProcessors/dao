@@ -142,7 +142,7 @@ int
 cpt_ae_rsa_msw_check(uint16_t plen, const uint8_t *p)
 {
 	uint8_t len = plen % 8;
-	uint64_t msw;
+	uint64_t msw = 0;
 
 	if (p == NULL || plen == 0)
 		return -EINVAL;
