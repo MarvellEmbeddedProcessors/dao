@@ -1161,7 +1161,7 @@ dao_liquid_crypto_seg_size_calc(struct dao_lc_feature_params *params)
 				return 0;
 			}
 
-			rc = cpt_ae_rsa_oaep_mod_len_check(params->rsa_oaep.mod_len, false);
+			rc = cpt_ae_rsa_oaep_mod_len_check(params->rsa_oaep.mod_len, is_crt);
 			if (rc != 0) {
 				dao_err("Invalid %d RSA-OAEP modulus length.",
 					params->rsa_oaep.mod_len);
