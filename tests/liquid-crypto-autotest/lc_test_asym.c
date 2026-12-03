@@ -279,6 +279,66 @@ test_rsa_enc_unsupported_msw(const void *data)
 }
 
 static int
+test_rsa_modulus_msw_aligned(const void *data)
+{
+	const struct test_rsa_params *params = data;
+	uint8_t output[TEST_LC_MAX_OUTPUT_LEN];
+	uint8_t mod[TEST_LC_MAX_OUTPUT_LEN];
+	uint8_t dev_id = glb_params.dev_id;
+	uint16_t qp_id = glb_params.qp_id;
+	uint64_t op_cookie = rte_rand();
+	/* 128-byte modulus plus eight leading zeros. 136 % 8 == 0. */
+	uint16_t mod_len = params->n.len + 8;
+	int ret;
+
+#ifndef TEST_LC_DEBUG_BUILD
+	return TEST_SKIPPED;
+#endif
+
+	memset(output, 0, sizeof(output));
+	memset(mod, 0, sizeof(mod));
+	memcpy(mod + 8, params->n.data, params->n.len);
+
+	ret = dao_liquid_crypto_enq_op_pkcs1v15enc(dev_id, qp_id, DAO_LC_RSA_KEY_TYPE_PUBLIC,
+						   mod_len, params->e.len, params->plaintext.len,
+						   mod, params->e.data, params->plaintext.data,
+						   output, op_cookie);
+	TEST_ASSERT(ret == -EINVAL, "RSA Public encrypt should fail");
+
+	return TEST_SUCCESS;
+}
+
+static int
+test_rsa_modulus_msw_not_aligned(const void *data)
+{
+	const struct test_rsa_params *params = data;
+	uint8_t output[TEST_LC_MAX_OUTPUT_LEN];
+	uint8_t mod[TEST_LC_MAX_OUTPUT_LEN];
+	uint8_t dev_id = glb_params.dev_id;
+	uint16_t qp_id = glb_params.qp_id;
+	uint64_t op_cookie = rte_rand();
+	/* 128-byte modulus plus one leading zero. 129 % 8 == 1. */
+	uint16_t mod_len = params->n.len + 1;
+	int ret;
+
+#ifndef TEST_LC_DEBUG_BUILD
+	return TEST_SKIPPED;
+#endif
+
+	memset(output, 0, sizeof(output));
+	memset(mod, 0, sizeof(mod));
+	memcpy(mod + 1, params->n.data, params->n.len);
+
+	ret = dao_liquid_crypto_enq_op_pkcs1v15enc(dev_id, qp_id, DAO_LC_RSA_KEY_TYPE_PUBLIC,
+						   mod_len, params->e.len, params->plaintext.len,
+						   mod, params->e.data, params->plaintext.data,
+						   output, op_cookie);
+	TEST_ASSERT(ret == -EINVAL, "RSA Public encrypt should fail");
+
+	return TEST_SUCCESS;
+}
+
+static int
 test_rsa_dec_prv_crt(const void *data)
 {
 	const struct test_rsa_params *params = data;
@@ -1002,6 +1062,11 @@ struct unit_test_suite lc_testsuite_asym = {
 					  ut_teardown, test_rsa_enc_unsupported_mod, &rsa_params),
 		TEST_CASE_NAMED_WITH_DATA("RSA Public Encrypt Unsupported MSW", ut_setup,
 					  ut_teardown, test_rsa_enc_unsupported_msw, &rsa_params),
+		TEST_CASE_NAMED_WITH_DATA("RSA Public Encrypt MSW aligned leading zeros", ut_setup,
+					  ut_teardown, test_rsa_modulus_msw_aligned, &rsa_params),
+		TEST_CASE_NAMED_WITH_DATA("RSA Public Encrypt MSW unaligned leading zero", ut_setup,
+					  ut_teardown, test_rsa_modulus_msw_not_aligned,
+					  &rsa_params),
 		TEST_CASE_NAMED_ST("RSA segment size calculation", ut_setup, ut_teardown,
 				   test_rsa_seg_size),
 		TEST_CASE_NAMED_WITH_DATA("ECDSA secp192r1 Verify (r signature length 23B bytes)",
@@ -1085,12 +1150,10 @@ struct unit_test_suite lc_testsuite_asym = {
 					  &rsa_modex_params),
 		TEST_CASE_NAMED_WITH_DATA(
 			"Modex encrypt with public exponent and decrypt with prv CRT params (1024 bits)",
-			ut_setup, ut_teardown, test_rsa_modex_enc_exp_dec_crt,
-			&rsa_modex_params),
+			ut_setup, ut_teardown, test_rsa_modex_enc_exp_dec_crt, &rsa_modex_params),
 		TEST_CASE_NAMED_WITH_DATA(
 			"Modex encrypt with public exponent and decrypt with prv CRT params (2048 bits)",
 			ut_setup, ut_teardown, test_rsa_modex_enc_exp_dec_crt,
 			&rsa_modex_2048_params),
 		TEST_CASES_END() /**< NULL terminate unit test array */
-	}
-};
+	}};
