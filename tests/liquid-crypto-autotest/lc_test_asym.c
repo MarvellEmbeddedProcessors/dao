@@ -536,6 +536,14 @@ test_rsa_seg_size(void)
 	ret = dao_liquid_crypto_seg_size_calc(&params);
 	TEST_ASSERT(ret == 0, "Segment size calculation should fail");
 
+	/* RSA-OAEP CRT: modulus must be even and at least 34 bytes */
+	memset(&params, 0, sizeof(params));
+	params.rsa_oaep.is_rsa_oaep_enabled = 1;
+	params.rsa_oaep.mod_len = 17;
+	params.rsa_oaep.exp_len = 0;
+	ret = dao_liquid_crypto_seg_size_calc(&params);
+	TEST_ASSERT(ret == 0, "OAEP CRT modulus 17 should be rejected");
+
 	return TEST_SUCCESS;
 }
 
