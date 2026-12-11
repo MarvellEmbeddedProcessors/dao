@@ -84,15 +84,16 @@ Hardware
 Software
 --------
 
-* Component versions used in this guide: DPDK ``25.11``, DAO ``nvmeof-dao-release``, SPDK ``v26.01``,
-  marvell-rdma-core ``nvmeof-rdma-core-release``, and the ARM GNU toolchain ``aarch64-none-linux-gnu 14.2``
-  for cross-compiling the OCTEON RDMA data plane (``dao-rdma_graph`` and ``octep-rdma.ko``).
+* Component versions used in this guide: DPDK 25.11 ``dpdk-nvmeof-v1.0`` tag, DAO ``nvmeof-dao-release`` branch,
+  SPDK ``v26.01`` tag, marvell-rdma-core ``nvmeof-rdma-core-release`` branch, and the ARM GNU toolchain
+  ``aarch64-none-linux-gnu 14.2`` for cross-compiling the OCTEON RDMA data plane (``dao-rdma_graph`` and ``octep-rdma.ko``).
   SPDK (``nvmf_tgt`` and the initiator tools) is built natively.
 
 .. note::
    The ``dao`` sources are maintained on the ``nvmeof-dao-release`` branch and the
    ``marvell-rdma-core`` sources on the ``nvmeof-rdma-core-release`` branch.
-   Please build with sources from these release branches.
+   The ``marvell-dpdk`` sources must be built from the ``dpdk-nvmeof-v1.0`` tag.
+   Please build with sources from these release branches and tag.
 
 .. note::
    This guide assumes the OCTEON already boots the **Marvell Linux 6.6** kernel (6.6.46) with Ubuntu 24.04.
@@ -149,7 +150,8 @@ then copy both artifacts to the OCTEON (see *Deploying the artifacts* below):
      rdma-core:     libibverbs, librdmacm, provider
 
   :doc:`./rdma` checks out DAO from ``dao-devel``; for this guide, check out the
-  validated ``nvmeof-dao-release`` branch instead.
+  validated ``nvmeof-dao-release`` branch instead, and build DPDK from the
+  ``dpdk-nvmeof-v1.0`` tag.
 
 * :doc:`../gsg/build` -- the general DAO/DPDK cross-compilation, toolchain and meson-option
   reference that the recipe above builds on.
